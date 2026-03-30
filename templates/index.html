@@ -1,17 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flask Site</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <nav>
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-    </nav>
-    <h1>Welcome to Flask Site</h1>
-    <p>This is the home page.</p>
-</body>
-</html>
+{% extends 'base.html' %}
+{% block content %}
+    <head>
+        <title>Items List</title>
+    </head>
+    <h1>Items</h1>
+    <ul>
+        {% for item in items %}
+            <li>
+                {{ item.name }} <a href="{{ url_for('update', idNum=item.idNum) }}">Edit</a>
+                <form action="{{ url_for('delete', idNum=item.idNum) }}"
+                method="POST"
+                style="display:inline;">
+                    <button type="submit">Delete</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('create') }}">Add new Items</a>
+{% endblock %}
